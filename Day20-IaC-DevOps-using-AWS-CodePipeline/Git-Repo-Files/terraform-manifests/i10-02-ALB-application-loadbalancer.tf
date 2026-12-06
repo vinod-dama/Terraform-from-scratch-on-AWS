@@ -33,7 +33,11 @@ module "alb" {
       fixed_response = {
         content_type = "text/plain"
         status_code  = 200
-        message_body = "This is a fixed response"
+        message_body = "Vinod | Code & Travel Voyage, 
+|
+                   Built completely using zero-touch Terraform & AWS CodePipeline on                    │
+│                 one side—and powered by the wanderlust of Vino's Voyage on the other!                │
+│             One engine running code, content, and continuous deployment."
       } # End of Fixed Response
 
       rules = {
@@ -82,7 +86,7 @@ module "alb" {
       health_check = {
         enabled             = true
         interval            = 30
-        path                = "/app1/index.html"
+        path                = "/app1/*"
         port                = "traffic-port"
         healthy_threshold   = 3
         unhealthy_threshold = 3
